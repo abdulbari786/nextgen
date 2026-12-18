@@ -63,6 +63,13 @@
  *   was the only card without a title. It is a role at the academy, not a
  *   subject, so it does not reopen the no-subjects rule above.
  *
+ * - Syeda Munazza, "Data Analytics Faculty", is NextGen's own published title
+ *   (@nextgenaitraininginstitute reel of 9 Dec 2026, Python Fundamentals Day
+ *   1). Saad asked for her card on 2026-12-19 and gave her experience the
+ *   same day: "Syeda Munazza has 7+ years of experience. She is the data
+ *   analytics faculty at Nexzen" (NextGen). Her line names the institute, so
+ *   her card carries its mark, the same way Saad's does.
+ *
  * MARKS FOLLOW THE CREDENTIAL, and nothing else. A card carries the mark of
  * the organisation its credential line actually names: the employer where the
  * line names an employer, the awarding body where the line names an exam. So
@@ -111,6 +118,12 @@ export const faculty: Teacher[] = [
     name: "Saad A.H.",
     title: "Marketing Director",
     credential: "AI Engineer. NextGen AI Training Institute.",
+    marks: ["nextgen"],
+  },
+  {
+    name: "Syeda Munazza",
+    title: "Data Analytics Faculty",
+    credential: "7+ years of experience. NextGen AI Training Institute.",
     marks: ["nextgen"],
   },
 ];

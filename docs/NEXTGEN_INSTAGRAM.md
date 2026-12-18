@@ -58,3 +58,16 @@ The award caption inconsistently labels lower-ranked teams and staff roles. Only
 | Thirty days of practical skills | Courses | 1 | [Instagram](https://www.instagram.com/abdulsacademy/reel/DcLtPHVzGni/) |
 | English in Action | Courses | 1 | [Instagram](https://www.instagram.com/abdulsacademy/reel/DbkGGepz3LG/) |
 | Speak English with confidence | Courses | 1 | [Instagram](https://www.instagram.com/abdulsacademy/reel/DbdWBRlhkm2/) |
+
+## Update, 2026-12-19
+
+Checked both public profiles again. New sources used on the site:
+
+| Post | Used for | Source |
+|---|---|---|
+| Build your first AI model workshop, Mumtaz Degree & P.G. College, 25 and 26 November 2026 | College visits section. Photos in `public/photos/visits/` are the institute's own source stills for this reel | [Instagram](https://www.instagram.com/abdulsacademy/reel/DgQH-r3T5ZW/) |
+| 50-day Data Analytics course (Power BI, Python, SQL, Tableau, girls-only batch, free laptop access) | Data Analytics course and its cover, `DgXzZIwIgd4.webp` (a frame from the reel) | [Instagram](https://www.instagram.com/abdulsacademy/reel/DgXzZIwIgd4/) |
+| October batch completes the ₹999 Skills Programme; new batches on the 1st and 7th of every month | 30-day programme start dates | [Instagram](https://www.instagram.com/abdulsacademy/reel/Df-Ch60zUtw/) |
+| Python Fundamentals, Day 1, Syeda Munazza (Data Analytics Faculty) | Faculty card title | [Instagram](https://www.instagram.com/nextgenaitraininginstitute/reel/Dgux71JhoEI/) |
+
+Course posters in the course browser reuse the archived posters above. `DfNOC-UzMBD-poster.webp` is the same reel frame cropped to the poster on screen, without the letterbox bars. The Data Analytics batch is shown as recurring on Saad's instruction (2026-12-19); its 15 December 2026 start date is not shown.

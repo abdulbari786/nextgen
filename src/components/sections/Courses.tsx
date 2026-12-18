@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ArrowRight01Icon, ArtificialIntelligence04Icon, SmartPhone01Icon, CloudServerIcon, Database01Icon, CheckmarkBadge01Icon, RulerIcon, BubbleChatIcon, Calendar03Icon } from "@hugeicons/core-free-icons";
+import { Analytics01Icon, ArrowRight01Icon, ArtificialIntelligence04Icon, SmartPhone01Icon, CloudServerIcon, Database01Icon, CheckmarkBadge01Icon, RulerIcon, BubbleChatIcon, Calendar03Icon } from "@hugeicons/core-free-icons";
 import { nextgenCourseGroups, nextgenPage } from "@/content/nextgen-page";
 import { whatsappLink } from "@/content/site";
 import { asset } from "@/lib/asset";
@@ -13,7 +13,7 @@ import styles from "./Courses.module.css";
 
 const labels = ["AI & development", "Programming & cloud", "Business software", "Civil engineering", "English"];
 const logos: Record<string, string> = { Python: "python", Java: "java", AWS: "aws", SAP: "sap", "Full Stack Web Development": "html" };
-const icons = { "Data Science, Gen AI and Agentic AI": ArtificialIntelligence04Icon, "Full Stack App Development": SmartPhone01Icon, "Backend AI": Database01Icon, DevOps: CloudServerIcon, "Quality Assurance (QA)": CheckmarkBadge01Icon, "Quality Control (QC)": CheckmarkBadge01Icon, Primavera: Calendar03Icon, "Quantity Surveying": RulerIcon, "Professional English": BubbleChatIcon };
+const icons = { "Data Analytics": Analytics01Icon, "Data Science, Gen AI and Agentic AI": ArtificialIntelligence04Icon, "Full Stack App Development": SmartPhone01Icon, "Backend AI": Database01Icon, DevOps: CloudServerIcon, "Quality Assurance (QA)": CheckmarkBadge01Icon, "Quality Control (QC)": CheckmarkBadge01Icon, Primavera: Calendar03Icon, "Quantity Surveying": RulerIcon, "Professional English": BubbleChatIcon };
 
 
 export function Courses() {
@@ -62,8 +62,17 @@ export function Courses() {
                     <span className={styles.expand} aria-hidden="true" />
                   </summary>
                   <div className={styles.topics}>
-                    <p>Course focus</p>
-                    <ul>{course.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
+                    <div>
+                      <p>Course focus</p>
+                      <ul>{course.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
+                      {course.facts ? <dl className={styles.facts}>{course.facts.map((fact) => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl> : null}
+                    </div>
+                    {course.poster ? <figure className={styles.poster}>
+                      <a href={asset(`/photos/nextgen-instagram/${course.poster.file}.webp`)} target="_blank" rel="noopener noreferrer" aria-label={`${nextgenPage.posterOpen}: ${course.label}`}>
+                        <Image src={asset(`/photos/nextgen-instagram/${course.poster.file}-thumb.webp`)} alt={course.poster.alt} width={course.poster.w} height={course.poster.h} sizes="(max-width: 767px) 200px, 160px" />
+                      </a>
+                      <figcaption>{nextgenPage.posterCaption} <a href={course.poster.post} target="_blank" rel="noopener noreferrer">{nextgenPage.posterSource}</a></figcaption>
+                    </figure> : null}
                   </div>
                 </details>
                 <a className={styles.enquire} href={whatsappLink(nextgenPage.courseMessage(course.label))} aria-label={`Enquire about ${course.label}`} title={`Enquire about ${course.label}`}><Icon icon={ArrowRight01Icon} size={20} /></a>
