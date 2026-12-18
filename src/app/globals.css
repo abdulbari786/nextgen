@@ -978,6 +978,41 @@ a:hover > .more svg {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Three over two, the second row centred, so every name holds one line;
+   five across left the longest name (Syeda Munazza) breaking at 1440px. */
+.cards--5 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.cards--5 > * {
+  grid-column: span 2;
+}
+
+.cards--5 > :nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+@media (max-width: 900px) {
+  .cards--5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cards--5 > *,
+  .cards--5 > :nth-child(4) {
+    grid-column: auto;
+  }
+
+  .cards--5 > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .cards--5 {
+    grid-template-columns: 1fr;
+  }
+}
+
 .cards--2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

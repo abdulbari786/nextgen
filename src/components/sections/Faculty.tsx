@@ -4,7 +4,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { faculty } from "@/content/faculty";
 
 /**
- * The four people named on this page, with the credential given for each and
+ * The people named on this page, with the credential given for each and
  * nothing added. No subjects, no batch assignments, no photographs: see the
  * provenance note at the top of src/content/faculty.ts for why each line reads
  * the way it does and which of them is the academy's own published wording.
@@ -40,7 +40,7 @@ export function Faculty() {
           <SectionHead eyebrow="Faculty" title="The people behind NextGen." />
         </Reveal>
 
-        <Reveal className="cards cards--4" stagger>
+        <Reveal className="cards cards--5" stagger>
           {faculty.map((t) => (
             <article className="card teacher" key={t.name}>
               <div className="marks marks--credential">
