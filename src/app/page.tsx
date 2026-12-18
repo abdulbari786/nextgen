@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Header } from "@/components/Header";
+import { CollegeVisits } from "@/components/sections/CollegeVisits";
 import { HackathonMarquee } from "@/components/sections/HackathonMarquee";
 import { Faculty } from "@/components/sections/Faculty";
 import { Jobs } from "@/components/sections/Jobs";
@@ -121,6 +122,8 @@ export default function NextGenPage() {
           </Reveal>
           <HackathonMarquee />
         </section>
+
+        <CollegeVisits />
 
         <div className={styles.faculty}><Faculty /></div>
 

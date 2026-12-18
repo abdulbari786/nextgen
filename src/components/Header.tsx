@@ -41,7 +41,7 @@ export function Header({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    const mq = window.matchMedia("(min-width: 981px)");
+    const mq = window.matchMedia("(min-width: 1101px)");
     const onChange = () => mq.matches && setOpen(false);
     window.addEventListener("keydown", onKey);
     mq.addEventListener("change", onChange);
@@ -80,7 +80,7 @@ export function Header({
       document.body.style.overflow = previous;
       inertStates.forEach(({ element, inert }) => { element.inert = inert; });
       // Only if the toggle is still rendered. When the drawer closes because
-      // the viewport grew past 980px, the toggle is display:none by then and
+      // the viewport grew past 1100px, the toggle is display:none by then and
       // focus() is a silent no-op, so focus would sit on a drawer that is also
       // gone and fall to <body>. offsetParent is null for a display:none
       // element, which is the cheap way to ask.

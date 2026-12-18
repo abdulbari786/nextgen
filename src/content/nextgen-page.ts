@@ -113,6 +113,7 @@ export const nextgenPage = {
     { href: "#jobs", label: "Jobs" },
     { href: "#skills", label: "30-day programme" },
     { href: "#hackathon", label: "Events" },
+    { href: "#visits", label: "College visits" },
     { href: "#faculty", label: "Faculty" },
     { href: "#campus", label: "Our classrooms" },
   ],
