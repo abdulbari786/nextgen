@@ -1,14 +1,52 @@
 import { gallery } from "./gallery";
 
-export const nextgenCourseGroups = [
+/**
+ * An original NextGen course poster or reel cover, from the institute's own
+ * Instagram (sources in docs/NEXTGEN_INSTAGRAM.md). Dates and offers printed
+ * on a poster belong to that announcement, so the course browser labels it as
+ * the original poster and asks people to enquire for current terms.
+ */
+/** `file` names `<file>.webp` and `<file>-thumb.webp`; `w` and `h` are the thumbnail's size. */
+export type CoursePoster = { file: string; post: string; alt: string; w: number; h: number };
+export type CourseFact = { label: string; value: string };
+export type Course = { label: string; detail: string; topics: readonly string[]; facts?: readonly CourseFact[]; poster?: CoursePoster };
+
+const posters = {
+  careerCourses: { file: "Dc3wiDFzw6E", w: 450, h: 800, post: "https://www.instagram.com/abdulsacademy/reel/Dc3wiDFzw6E/", alt: "NextGen poster launching four courses: Data Science, Gen AI and Agentic AI; AutoCAD; Full Stack Web Development; and Full Stack App Development" },
+  dataAnalytics: { file: "DgXzZIwIgd4", w: 450, h: 800, post: "https://www.instagram.com/abdulsacademy/reel/DgXzZIwIgd4/", alt: "Cover of the NextGen Data Analytics reel, a trainer beside a sales dashboard with the title From raw data to dashboards" },
+  backendAi: { file: "DecAGn1To7v", w: 450, h: 800, post: "https://www.instagram.com/abdulsacademy/reel/DecAGn1To7v/", alt: "The Backend AI course poster on the institute wall, listing Python, JavaScript, Next.js, React and Pandas" },
+  civil: { file: "DfNOC-UzMBD-poster", w: 450, h: 400, post: "https://www.instagram.com/abdulsacademy/reel/DfNOC-UzMBD/", alt: "A trainer beside the AutoCAD 2D + 3D, QA and QC and Quantity Surveying course poster" },
+  english: { file: "DdyBQh3Tm68", w: 450, h: 800, post: "https://www.instagram.com/abdulsacademy/reel/DdyBQh3Tm68/", alt: "NextGen English batch poster: improve communication, interactive classes, build confidence for real life" },
+} satisfies Record<string, CoursePoster>;
+
+export const nextgenCourseGroups: readonly { title: string; description: string; courses: readonly Course[] }[] = [
   {
     title: "AI and software development",
     description: "Build practical skills in data, AI and application development.",
     courses: [
-      { label: "Data Science, Gen AI and Agentic AI", detail: "Explore data science and modern AI through practical projects.", topics: ["Data science", "Generative AI", "Agentic AI", "Project work"] },
-      { label: "Full Stack Web Development", detail: "Learn how the front end and back end come together to build and deploy a website.", topics: ["Front-end development", "Back-end development", "Deployment"] },
-      { label: "Full Stack App Development", detail: "Develop practical skills for building and shipping mobile applications.", topics: ["Mobile applications", "App development", "Building and shipping"] },
-      { label: "Backend AI", detail: "Connect backend development with AI technologies for real-world applications.", topics: ["Backend development", "AI technologies", "Application development"] },
+      {
+        label: "Data Analytics",
+        detail: "Turn raw sales data into dashboards that show what is selling, the revenue it brings in and what is changing over time. No coding experience needed.",
+        topics: ["Power BI", "Python", "SQL", "Tableau", "Sales dashboards"],
+        // @abdulsacademy reel of 30 Nov 2026. Saad, 2026-12-19: show the batch as recurring.
+        facts: [
+          { label: "Duration", value: "50 days" },
+          { label: "Batch", value: "Girls-only" },
+          { label: "Included", value: "Free laptop access" },
+          { label: "New batches", value: "Run regularly. Ask for the next start date." },
+        ],
+        poster: posters.dataAnalytics,
+      },
+      { label: "Data Science, Gen AI and Agentic AI", detail: "Explore data science and modern AI through practical projects.", topics: ["Data science", "Generative AI", "Agentic AI", "Project work"], poster: posters.careerCourses },
+      { label: "Full Stack Web Development", detail: "Learn how the front end and back end come together to build and deploy a website.", topics: ["Front-end development", "Back-end development", "Deployment"], poster: posters.careerCourses },
+      { label: "Full Stack App Development", detail: "Develop practical skills for building and shipping mobile applications.", topics: ["Mobile applications", "App development", "Building and shipping"], poster: posters.careerCourses },
+      {
+        label: "Backend AI",
+        detail: "Connect backend development with AI technologies for real-world applications.",
+        topics: ["Python", "JavaScript", "Next.js", "React", "Pandas"],
+        facts: [{ label: "Trainer", value: "Abdul Aziz" }],
+        poster: posters.backendAi,
+      },
     ],
   },
   {
@@ -32,21 +70,21 @@ export const nextgenCourseGroups = [
     title: "Civil engineering and design",
     description: "Develop skills in technical drawing, construction quality and quantity surveying.",
     courses: [
-      { label: "AutoCAD 2D + 3D", detail: "Technical drawing, drafting and three-dimensional modelling for engineering design.", topics: ["2D drafting", "Technical drawings", "3D modelling"] },
-      { label: "Quality Assurance (QA)", detail: "Understand quality standards and processes with a focus on preventing defects.", topics: ["Quality standards", "Quality processes", "Defect prevention"] },
-      { label: "Quality Control (QC)", detail: "Explore inspection, testing and quality management in civil engineering.", topics: ["Inspection", "Testing", "Quality management"] },
+      { label: "AutoCAD 2D + 3D", detail: "Technical drawing, drafting and three-dimensional modelling for engineering design.", topics: ["2D drafting", "Technical drawings", "3D modelling"], poster: posters.civil },
+      { label: "Quality Assurance (QA)", detail: "Understand quality standards and processes with a focus on preventing defects.", topics: ["Quality standards", "Quality processes", "Defect prevention"], poster: posters.civil },
+      { label: "Quality Control (QC)", detail: "Explore inspection, testing and quality management in civil engineering.", topics: ["Inspection", "Testing", "Quality management"], poster: posters.civil },
       { label: "Primavera", detail: "Learn Primavera for project planning and scheduling.", topics: ["Primavera", "Project planning", "Scheduling"] },
-      { label: "Quantity Surveying", detail: "Professional training in quantity surveying for civil engineering.", topics: ["Quantity surveying", "Civil engineering"] },
+      { label: "Quantity Surveying", detail: "Professional training in quantity surveying for civil engineering.", topics: ["Quantity surveying", "Civil engineering"], poster: posters.civil },
     ],
   },
   {
     title: "English and communication",
     description: "Build the communication skills to support your studies and professional life.",
     courses: [
-      { label: "Professional English", detail: "Practise spoken English and professional communication, with confidence and interview skills.", topics: ["Spoken English", "Communication", "Interview skills"] },
+      { label: "Professional English", detail: "Practise spoken English and professional communication, with confidence and interview skills.", topics: ["Spoken English", "Communication", "Interview skills", "Interactive classes"], poster: posters.english },
     ],
   },
-] as const;
+];
 
 export const nextgenSocial = {
   instagram: "https://www.instagram.com/nextgenaitraininginstitute/",
@@ -133,6 +171,9 @@ export const nextgenPage = {
   coursesIntro:
     "Explore courses by subject below. Each course has its own enquiry link for the detailed syllabus, fees, duration and current batch timings.",
   courseAction: "Ask about this course",
+  posterOpen: "Open the original poster",
+  posterCaption: "From our Instagram. Ask us for current dates and fees.",
+  posterSource: "See it on Instagram",
   courseMessage: (name: string) =>
     `Hello, I'm interested in ${name} at NextGen. Please share the syllabus, duration, fees and available batch timings.`,
   skillsHeading: "A small start. Nine useful skills.",
